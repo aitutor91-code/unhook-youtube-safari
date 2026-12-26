@@ -28,7 +28,7 @@ jobs:
             --no-open \
             --force
 
-            - name: Build macOS .app (unsigned)
+      - name: Build macOS .app (unsigned)
         run: |
           cd ./safari-project/UnhookYouTube
           xcodebuild \
