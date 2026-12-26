@@ -1,0 +1,53 @@
+name: Build Safari Extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Convert WebExtension to Safari Xcode project
+        run: |
+          if xcrun --find safari-web-extension-packager >/dev/null 2>&1; then
+            TOOL="safari-web-extension-packager"
+          else
+            TOOL="safari-web-extension-converter"
+          fi
+          xcrun "$TOOL" . \
+            --project-location ./safari-project \
+            --app-name "UnhookYouTube" \
+            --bundle-identifier com.priyansh.unhookyoutube \
+            --macos-only \
+            --copy-resources \
+            --no-open \
+            --force
+
+      - name: Build macOS .app (ad-hoc signed)
+        run: |
+          cd ./safari-project/UnhookYouTube
+          xcodebuild \
+            -project "UnhookYouTube.xcodeproj" \
+            -scheme "UnhookYouTube" \
+            -configuration Release \
+            -derivedDataPath ./build \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Zip built .app
+        run: |
+          cd ./safari-project/UnhookYouTube/build/Build/Products/Release
+          zip -r "$GITHUB_WORKSPACE/UnhookYouTube-Safari.zip" "UnhookYouTube.app"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnhookYouTube-Safari
+          path: UnhookYouTube-Safari.zip
