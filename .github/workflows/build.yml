@@ -28,7 +28,7 @@ jobs:
             --no-open \
             --force
 
-      - name: Build macOS .app (ad-hoc signed)
+            - name: Build macOS .app (unsigned)
         run: |
           cd ./safari-project/UnhookYouTube
           xcodebuild \
@@ -36,9 +36,8 @@ jobs:
             -scheme "UnhookYouTube" \
             -configuration Release \
             -derivedDataPath ./build \
-            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=YES \
             build
 
       - name: Zip built .app
