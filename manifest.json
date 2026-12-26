@@ -1,0 +1,54 @@
+{
+  "action" : {
+    "default_popup" : "popup.html",
+    "icon_variants" : [
+      {
+        "any" : "symbol:shield.fill"
+      }
+    ]
+  },
+  "background" : {
+    "preferred_environment" : [
+      "document"
+    ],
+    "scripts" : [
+      "background.js"
+    ],
+    "type" : "module"
+  },
+  "browser_specific_settings" : {
+    "safari" : {
+      "prompt" : "Build a lightweight Safari Web Extension for macOS (using Manifest V3, clean vanilla HTML\/CSS\/JavaScript, and a minimal Xcode Safari Web Extension wrapper) that replicates the exact functionality and toggle-based popup UI of the \"Unhook - Remove YouTube Recommended & Shorts\" Chrome extension for youtube.com and m.youtube.com. The extension must provide a master on\/off power toggle and individual real-time switches persisted in browser.storage.local that dynamically inject and update CSS\/DOM rules (handling YouTube's single-page app navigation via MutationObserver and yt-navigate-finish events without flickering) to hide or block: the Home Feed (with an option to automatically redirect the homepage to Subscriptions), Video Sidebar \/ Recommended Videos, End Screen Video Suggestions, Shorts (from the sidebar menu, home shelf, search results, and channel tabs), Comments, Live Chat, Left Navigation Sidebar, Explore\/Trending tabs, Subscriptions feed clutter, Top Header elements (notification bell, upload\/create button), Mixes\/Playlists in search, Merch\/Tickets\/Offers shelves, Info Cards, and Autoplay. Include a clean, responsive dark\/light-aware popup menu (popup.html \/ popup.js) grouped into logical sections (General, Feed & Recommendations, Video Player, Navigation & Header) where toggling any switch immediately updates the active YouTube tab without requiring a page reload, along with complete manifest.json, content.js, styles.css, and step-by-step instructions to load or build it in Safari on macOS."
+    }
+  },
+  "content_scripts" : [
+    {
+      "css" : [
+        "styles.css"
+      ],
+      "js" : [
+        "content.js"
+      ],
+      "matches" : [
+        "*:\/\/www.youtube.com\/*",
+        "*:\/\/m.youtube.com\/*"
+      ],
+      "run_at" : "document_start"
+    }
+  ],
+  "description" : "Remove YouTube Recommended Videos, Shorts, Comments, and clutter.",
+  "host_permissions" : [
+    "*:\/\/*.youtube.com\/*"
+  ],
+  "icon_variants" : [
+    {
+      "any" : "symbol:shield.fill"
+    }
+  ],
+  "manifest_version" : 3,
+  "name" : "Unhook YouTube",
+  "permissions" : [
+    "storage"
+  ],
+  "version" : "1.0"
+}

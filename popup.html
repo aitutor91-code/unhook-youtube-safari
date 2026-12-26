@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Unhook</span>
+    <label class="switch master-switch">
+      <input type="checkbox" id="master">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div id="sections-container">
+    <div class="section">
+      <div class="section-title">General</div>
+      <div class="row">
+        <span>Disable Autoplay</span>
+        <label class="switch">
+          <input type="checkbox" id="disableAutoplay">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Shorts</span>
+        <label class="switch">
+          <input type="checkbox" id="hideShorts">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Feed & Recommendations</div>
+      <div class="row">
+        <span>Hide Home Feed</span>
+        <label class="switch">
+          <input type="checkbox" id="hideHomeFeed">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row sub-row">
+        <span>Redirect to Subscriptions</span>
+        <label class="switch">
+          <input type="checkbox" id="redirectSubs">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Video Sidebar</span>
+        <label class="switch">
+          <input type="checkbox" id="hideSidebar">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide End Screen Suggestions</span>
+        <label class="switch">
+          <input type="checkbox" id="hideEndscreen">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Mixes / Playlists</span>
+        <label class="switch">
+          <input type="checkbox" id="hideMixes">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Subscriptions Clutter</span>
+        <label class="switch">
+          <input type="checkbox" id="hideSubsclutter">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Video Player</div>
+      <div class="row">
+        <span>Hide Comments</span>
+        <label class="switch">
+          <input type="checkbox" id="hideComments">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Live Chat</span>
+        <label class="switch">
+          <input type="checkbox" id="hideLivechat">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Info Cards</span>
+        <label class="switch">
+          <input type="checkbox" id="hideInfocards">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Merch / Tickets</span>
+        <label class="switch">
+          <input type="checkbox" id="hideMerch">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Navigation & Header</div>
+      <div class="row">
+        <span>Hide Left Sidebar</span>
+        <label class="switch">
+          <input type="checkbox" id="hideNavsidebar">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Explore / Trending</span>
+        <label class="switch">
+          <input type="checkbox" id="hideExplore">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>Hide Header Buttons (Bell/Create)</span>
+        <label class="switch">
+          <input type="checkbox" id="hideHeader">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

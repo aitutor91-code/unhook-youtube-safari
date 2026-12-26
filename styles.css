@@ -1,0 +1,133 @@
+/* Base rules when master is enabled */
+html[data-x8m2k9="true"] {
+  /* Home Feed */
+  &[data-h7f1w0="true"] {
+    ytd-browse[page-subtype="home"] #primary,
+    ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+    ytm-browse[page-subtype="home"] .page-content {
+      display: none !important;
+    }
+  }
+
+  /* Video Sidebar / Recommended */
+  &[data-s3b9v1="true"] {
+    #secondary #secondary-inner,
+    ytd-watch-flexy #secondary,
+    ytm-watch-flexy .related-chips-slot,
+    ytm-watch-flexy .related-items-container {
+      display: none !important;
+    }
+  }
+
+  /* End Screen Suggestions */
+  &[data-e4n8m2="true"] {
+    .ytp-endscreen-content,
+    .ytp-ce-element,
+    .html5-endscreen {
+      display: none !important;
+    }
+  }
+
+  /* Shorts */
+  &[data-s9h2k1="true"] {
+    ytd-guide-entry-renderer a[title="Shorts"],
+    ytd-mini-guide-entry-renderer a[title="Shorts"],
+    ytm-pivot-bar-renderer a[tab-identifier="FEshorts"],
+    ytd-rich-section-renderer:has(a[href*="/shorts/"]),
+    ytd-reel-shelf-renderer,
+    ytm-reel-shelf-renderer,
+    ytd-video-renderer:has(a[href*="/shorts/"]),
+    ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+    ytm-video-with-context-renderer:has(a[href*="/shorts/"]),
+    ytd-browse[page-subtype="channels"] a[href*="/shorts"],
+    ytm-browse[page-subtype="channels"] a[href*="/shorts"],
+    tp-yt-paper-tab:has(a[href*="/shorts"]),
+    ytm-tab-shape:has(a[href*="/shorts"]) {
+      display: none !important;
+    }
+  }
+
+  /* Comments */
+  &[data-c6m1p9="true"] {
+    #comments,
+    ytd-comments,
+    ytm-comments-entry-point-header-renderer,
+    ytm-comment-section-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Live Chat */
+  &[data-l4c8t2="true"] {
+    #chat,
+    ytd-live-chat-frame,
+    ytm-live-chat-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Left Navigation Sidebar */
+  &[data-n7v3s8="true"] {
+    #guide,
+    ytd-app:not([guide-persistent-and-visible]) #guide-content,
+    ytd-mini-guide-renderer,
+    ytm-navigation-drawer {
+      display: none !important;
+    }
+  }
+
+  /* Explore / Trending */
+  &[data-x1p5r9="true"] {
+    ytd-guide-entry-renderer:has(a[href*="/feed/trending"]),
+    ytd-guide-entry-renderer:has(a[href*="/feed/explore"]),
+    #destination-buttons,
+    ytd-feed-filter-chip-bar-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Subscriptions Feed Clutter */
+  &[data-u2b7c1="true"] {
+    ytd-browse[page-subtype="subscriptions"] ytd-shelf-renderer,
+    ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Top Header Elements */
+  &[data-h9d2r4="true"] {
+    #buttons ytd-button-renderer:has(path[d*="M14 10H10V14H8V10H4V8H8V4H10V8H14V10Z"]),
+    #buttons ytd-notification-topbar-button-renderer,
+    ytm-topbar-menu-button-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Mixes / Playlists in search */
+  &[data-m3x8p1="true"] {
+    ytd-radio-renderer,
+    ytd-playlist-renderer,
+    ytm-radio-renderer,
+    ytm-playlist-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Merch / Tickets / Offers */
+  &[data-m8r2c7="true"] {
+    ytd-merch-shelf-renderer,
+    ytd-ticket-shelf-renderer,
+    #merch-shelf,
+    ytm-merch-shelf-renderer {
+      display: none !important;
+    }
+  }
+
+  /* Info Cards */
+  &[data-i5n1c3="true"] {
+    .ytp-cards-button,
+    .ytp-cards-teaser {
+      display: none !important;
+    }
+  }
+}
