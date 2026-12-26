@@ -36,6 +36,7 @@ jobs:
             -scheme "UnhookYouTube" \
             -configuration Release \
             -derivedDataPath ./build \
+            PRODUCT_BUNDLE_IDENTIFIER=com.priyansh.unhookyoutube \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
